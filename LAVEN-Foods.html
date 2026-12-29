@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVEN Foods — Marmita &amp; Sobremesa Saudável</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-forest: #1a4d2e;
+      --c-green: #2d7a4a;
+      --c-sage: #5a9e6f;
+      --c-mint: #8dc4a0;
+      --c-pale: #e6f4eb;
+      --c-cream: #faf9f6;
+      --c-gold: #c9952b;
+      --c-gold-light: #f5edda;
+      --c-warm: #f7f5f1;
+      --c-text: #1f2420;
+      --c-body: #4a524c;
+      --c-muted: #7d857f;
+      --c-line: #e3e0da;
+      --c-white: #ffffff;
+      --bg: var(--c-cream);
+      --bg2: var(--c-white);
+      --text: var(--c-text);
+      --body: var(--c-body);
+      --muted: var(--c-muted);
+      --line: var(--c-line);
+      --accent: var(--c-forest);
+      --accent2: var(--c-green);
+      --gold: var(--c-gold);
+      --r: 20px;
+      --rs: 12px;
+      --ff-d: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --ff-b: 'Outfit', system-ui, -apple-system, sans-serif;
+      color-scheme: light;
+    }
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+      --bg:#111210;--bg2:#1a1c19;--text:#e4e8e5;--body:#b0b5b1;--muted:#7a807b;
+      --line:#2a2e2b;--accent:#8dc4a0;--accent2:#5a9e6f;--gold:#d4a843;
+      color-scheme:dark;
+    }}
+    :root[data-theme="dark"]{
+      --bg:#111210;--bg2:#1a1c19;--text:#e4e8e5;--body:#b0b5b1;--muted:#7a807b;
+      --line:#2a2e2b;--accent:#8dc4a0;--accent2:#5a9e6f;--gold:#d4a843;
+      color-scheme:dark;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--body);font-family:var(--ff-b);line-height:1.7;-webkit-font-smoothing:antialiased;font-weight:400}
+    h1,h2,h3,h4{color:var(--text);font-family:var(--ff-d);font-weight:600}
+    img,svg{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+
+    .nav{position:sticky;top:0;z-index:90;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+    .nav-in{max-width:1120px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between}
+    .logo-link{display:flex;align-items:center;gap:12px}
+    .logo-text{display:flex;flex-direction:column;line-height:1.1}
+    .logo-name{font-family:var(--ff-d);font-weight:700;font-size:1.2rem;color:var(--text);letter-spacing:-0.01em}
+    .logo-tag{font-size:0.62rem;font-weight:500;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted)}
+    .nav-menu{display:flex;gap:4px}
+    .nav-menu a{font-size:0.82rem;font-weight:500;color:var(--muted);padding:7px 16px;border-radius:100px;transition:all .2s}
+    .nav-menu a:hover{background:var(--c-pale);color:var(--accent)}
+    :root[data-theme="dark"] .nav-menu a:hover{background:var(--line)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav-menu a:hover{background:var(--line)}}
+    @media(max-width:680px){.nav-menu{display:none}}
+
+    .w{max-width:1120px;margin:0 auto;padding:0 28px}
+
+    .hero{padding:80px 0 60px;overflow:hidden;position:relative}
+    .hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .hero-bg svg{position:absolute;top:-40px;right:-120px;width:600px;height:600px;opacity:.08}
+    :root[data-theme="dark"] .hero-bg svg{opacity:.04}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-bg svg{opacity:.04}}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr;text-align:center}}
+    .hero-pill{display:inline-flex;align-items:center;gap:6px;background:var(--c-pale);border:1px solid color-mix(in srgb,var(--c-sage) 30%,transparent);padding:5px 14px 5px 8px;border-radius:100px;font-size:.75rem;font-weight:600;color:var(--accent2);margin-bottom:20px}
+    :root[data-theme="dark"] .hero-pill{background:var(--line);border-color:var(--line);color:var(--accent)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-pill{background:var(--line);border-color:var(--line);color:var(--accent)}}
+    .hero-pill .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin-bottom:16px;letter-spacing:-0.02em}
+    .hero h1 em{font-style:italic;color:var(--accent2)}
+    .hero-desc{font-size:1.05rem;color:var(--body);max-width:460px;margin-bottom:32px}
+    @media(max-width:800px){.hero-desc{margin:0 auto 32px}}
+    .hero-nums{display:flex;gap:32px;flex-wrap:wrap}
+    @media(max-width:800px){.hero-nums{justify-content:center}}
+    .hero-num{text-align:left}
+    @media(max-width:800px){.hero-num{text-align:center}}
+    .hero-num strong{display:block;font-family:var(--ff-d);font-size:2rem;font-weight:700;color:var(--text);line-height:1}
+    .hero-num span{font-size:.78rem;color:var(--muted)}
+    .hero-visual{display:flex;align-items:center;justify-content:center}
+    @media(max-width:800px){.hero-visual{order:-1}}
+
+    .sec{padding:80px 0}
+    .sec+.sec{border-top:1px solid var(--line)}
+    .sec-head{margin-bottom:48px}
+    .sec-head.c{text-align:center}
+    .sec-label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .sec-head.c .sec-label{justify-content:center}
+    .sec-label::before{content:'';width:20px;height:1.5px;background:var(--gold)}
+    .sec-title{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin-bottom:10px;text-wrap:balance}
+    .sec-desc{color:var(--muted);font-size:.95rem;max-width:540px}
+    .sec-head.c .sec-desc{margin:0 auto}
+
+    .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    @media(max-width:800px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+    .bcard{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;transition:transform .25s,box-shadow .25s}
+    .bcard:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.07)}
+    .bcard-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:var(--c-pale)}
+    :root[data-theme="dark"] .bcard-icon{background:var(--line)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bcard-icon{background:var(--line)}}
+    .bcard-icon.gl{background:var(--c-gold-light)}
+    :root[data-theme="dark"] .bcard-icon.gl{background:#2a2618}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bcard-icon.gl{background:#2a2618}}
+    .bcard h3{font-size:1.1rem;margin-bottom:6px}
+    .bcard p{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+    .plate-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    @media(max-width:760px){.plate-row{grid-template-columns:1fr}}
+    .plate-vis{display:flex;align-items:center;justify-content:center;padding:32px}
+    .plate-list{display:flex;flex-direction:column;gap:14px}
+    .pl-item{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--rs)}
+    .pl-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:3px}
+    .pl-item h4{font-family:var(--ff-b);font-weight:700;font-size:.88rem;margin-bottom:2px}
+    .pl-item p{font-size:.82rem;color:var(--muted)}
+
+    .rcard{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .rcard:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.07)}
+    .rcard-body{padding:24px 28px 28px}
+    .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .t{font-size:.68rem;font-weight:600;padding:4px 11px;border-radius:100px;letter-spacing:.03em;text-transform:uppercase}
+    .t-g{background:var(--c-pale);color:var(--c-forest)}
+    .t-y{background:var(--c-gold-light);color:var(--c-gold)}
+    :root[data-theme="dark"] .t-g{background:var(--line);color:var(--accent)}
+    :root[data-theme="dark"] .t-y{background:#2a2618;color:var(--gold)}
+    @media(prefers-color-scheme:dark){
+      :root:not([data-theme="light"]) .t-g{background:var(--line);color:var(--accent)}
+      :root:not([data-theme="light"]) .t-y{background:#2a2618;color:var(--gold)}
+    }
+    .rcard h3{font-size:1.15rem;margin-bottom:6px}
+    .rmeta{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}
+    .rmeta b{color:var(--text);font-weight:600}
+    .rtoggle{font-family:var(--ff-b);font-size:.85rem;font-weight:600;color:var(--accent2);background:none;border:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px}
+    .rtoggle:hover{text-decoration:underline}
+    .rtoggle svg{transition:transform .2s}
+    .rtoggle.open svg{transform:rotate(180deg)}
+    .rdetail{display:none;border-top:1px solid var(--line);padding:24px 28px}
+    .rdetail.show{display:block}
+    .rcols{display:grid;grid-template-columns:1fr 1.5fr;gap:28px}
+    @media(max-width:500px){.rcols{grid-template-columns:1fr}}
+    .rcols h4{font-family:var(--ff-b);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:12px}
+    .ingr{list-style:none}
+    .ingr li{font-size:.86rem;padding:7px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;color:var(--body)}
+    .ingr li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent2);flex-shrink:0}
+    .stps{list-style:none;counter-reset:stp}
+    .stps li{counter-increment:stp;font-size:.86rem;padding:8px 0 8px 40px;position:relative;color:var(--body)}
+    .stps li::before{content:counter(stp);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--accent2);color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+    :root[data-theme="dark"] .stps li::before{color:var(--bg)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .stps li::before{color:var(--bg)}}
+
+    .dtabs{display:flex;gap:8px;justify-content:center;margin-bottom:36px;flex-wrap:wrap}
+    .dtb{font-family:var(--ff-b);font-size:.86rem;font-weight:600;padding:10px 24px;border-radius:100px;border:1.5px solid var(--line);background:var(--bg2);color:var(--muted);cursor:pointer;transition:all .2s}
+    .dtb.on,.dtb:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+    .dp{display:none}.dp.on{display:block}
+    .dcard{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .dcard:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.07)}
+    .dcard-body{padding:22px 24px}
+    .dcard h3{font-size:1.05rem;margin-bottom:4px}
+    .dcard>p,.dcard-body>p{font-size:.86rem;color:var(--muted)}
+    .dcard details{margin-top:14px}
+    .dcard summary{font-size:.84rem;font-weight:600;color:var(--accent2);cursor:pointer;list-style:none}
+    .dcard summary::marker{display:none}
+    .dcard details[open] summary{margin-bottom:10px}
+    .dcard details ol{padding-left:18px;font-size:.84rem;color:var(--muted)}
+    .dcard details ol li{padding:4px 0}
+
+    .planner{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:14px;padding:4px 0 20px;min-width:0}
+    .planner::-webkit-scrollbar{height:5px}
+    .planner::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+    .dayc{flex:0 0 170px;scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:var(--rs);padding:20px 18px}
+    .dayc h4{font-family:var(--ff-b);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
+    .dayc .mn{font-weight:600;color:var(--text);display:block;font-size:.88rem;margin-bottom:2px}
+    .dayc p{font-size:.8rem;color:var(--muted)}
+    .dayc-prep{border-color:var(--accent2);border-width:2px}
+
+    .tips-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+    .tip{display:flex;gap:16px;align-items:flex-start;padding:24px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--rs)}
+    .tip-n{flex-shrink:0;width:38px;height:38px;border-radius:10px;background:var(--c-gold-light);color:var(--gold);font-weight:800;font-size:.88rem;display:flex;align-items:center;justify-content:center}
+    :root[data-theme="dark"] .tip-n{background:#2a2618}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tip-n{background:#2a2618}}
+    .tip h3{font-family:var(--ff-b);font-weight:700;font-size:.92rem;margin-bottom:3px;color:var(--text)}
+    .tip p{font-size:.84rem;color:var(--muted)}
+
+    .cta-box{background:var(--c-forest);color:#fff;border-radius:var(--r);padding:60px 48px;text-align:center;margin:60px 0;position:relative;overflow:hidden}
+    :root[data-theme="dark"] .cta-box{background:var(--line)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-box{background:var(--line)}}
+    .cta-box h2{font-size:1.8rem;margin-bottom:12px;color:#fff}
+    :root[data-theme="dark"] .cta-box h2{color:var(--text)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-box h2{color:var(--text)}}
+    .cta-box p{opacity:.85;max-width:500px;margin:0 auto 28px;font-size:.95rem}
+    .cta-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:100px;font-family:var(--ff-b);font-weight:600;font-size:.92rem;border:none;cursor:pointer;transition:all .25s;background:#fff;color:var(--c-forest)}
+    .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+
+    footer{border-top:1px solid var(--line);padding:48px 28px}
+    .ft-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+    @media(max-width:680px){.ft-in{grid-template-columns:1fr;text-align:center}}
+    .ft-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    @media(max-width:680px){.ft-brand{justify-content:center}}
+    .ft-desc{font-size:.86rem;color:var(--muted);max-width:300px}
+    @media(max-width:680px){.ft-desc{margin:0 auto}}
+    .ft-col h4{font-family:var(--ff-b);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text);margin-bottom:14px}
+    .ft-col a{display:block;font-size:.86rem;color:var(--muted);padding:4px 0;transition:color .2s}
+    .ft-col a:hover{color:var(--accent2)}
+    .ft-bottom{max-width:1120px;margin:28px auto 0;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:.76rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <symbol id="logo" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="23" fill="none" stroke="#1a4d2e" stroke-width="1.5" opacity=".15"/>
+      <path d="M24 6C24 6,10 16,10 27c0 7.7 6.3 14 14 14s14-6.3 14-14C38 16 24 6 24 6Z" fill="#2d7a4a"/>
+      <path d="M24 6C24 6,14 15,12 25c-1.2 6 2.5 12.5 9 15.2" fill="#3d9e60" opacity=".6"/>
+      <path d="M24 14v24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+      <path d="M24 20l-6-4.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+      <path d="M24 25l6.5-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+      <path d="M24 30l-5-3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+      <path d="M24 34l4.5-2.5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="24" cy="43" rx="3.5" ry="2" fill="#c9952b"/>
+      <ellipse cx="24" cy="42.6" rx="2" ry="1.1" fill="#ddb84a" opacity=".6"/>
+    </symbol>
+    <symbol id="bowl" viewBox="0 0 320 280">
+      <ellipse cx="160" cy="250" rx="120" ry="16" fill="#1a4d2e" opacity=".06"/>
+      <path d="M40 130 Q40 220 160 230 Q280 220 280 130Z" fill="#f0ebe2"/>
+      <path d="M40 130 Q40 220 160 230 Q280 220 280 130Z" fill="none" stroke="#d4cfc5" stroke-width="2"/>
+      <ellipse cx="160" cy="130" rx="122" ry="28" fill="#faf8f4" stroke="#d4cfc5" stroke-width="2"/>
+      <ellipse cx="140" cy="135" rx="55" ry="16" fill="#f5edda"/>
+      <ellipse cx="140" cy="133" rx="50" ry="13" fill="#ede2c8"/>
+      <ellipse cx="195" cy="122" rx="28" ry="14" fill="#d4904a" opacity=".9"/>
+      <ellipse cx="200" cy="118" rx="20" ry="9" fill="#e8a862" opacity=".7"/>
+      <path d="M185 115 Q195 108 210 114" stroke="#c07830" stroke-width="1.5" fill="none" opacity=".5"/>
+      <circle cx="100" cy="112" r="14" fill="#3d9e60"/>
+      <circle cx="88" cy="108" r="11" fill="#4aad6e"/>
+      <circle cx="112" cy="108" r="10" fill="#2d8a50"/>
+      <circle cx="96" cy="100" r="9" fill="#5ab87a"/>
+      <circle cx="108" cy="100" r="8" fill="#3d9e60"/>
+      <rect x="97" y="118" width="4" height="12" rx="2" fill="#2d7a4a"/>
+      <ellipse cx="210" cy="140" rx="10" ry="7" fill="#e88c3a" opacity=".85"/>
+      <ellipse cx="225" cy="135" rx="9" ry="6" fill="#f0a050" opacity=".8"/>
+      <ellipse cx="212" cy="140" rx="6" ry="4" fill="#f4b06a" opacity=".5"/>
+      <ellipse cx="145" cy="110" rx="18" ry="10" fill="#8dc4a0" transform="rotate(-15 145 110)"/>
+      <ellipse cx="145" cy="110" rx="10" ry="5.5" fill="#b8dbc4" transform="rotate(-15 145 110)" opacity=".6"/>
+      <circle cx="146" cy="110" r="4" fill="#5a4a30" opacity=".5"/>
+      <circle cx="170" cy="108" r="8" fill="#d94040"/>
+      <circle cx="170" cy="106" r="3" fill="#e86060" opacity=".5"/>
+      <circle cx="182" cy="115" r="6" fill="#c53030"/>
+      <circle cx="182" cy="113.5" r="2.5" fill="#e06060" opacity=".4"/>
+      <ellipse cx="130" cy="128" rx="2" ry="1" fill="#d4c8a0" transform="rotate(30 130 128)"/>
+      <ellipse cx="155" cy="123" rx="2" ry="1" fill="#d4c8a0" transform="rotate(-20 155 123)"/>
+      <ellipse cx="175" cy="130" rx="2" ry="1" fill="#d4c8a0" transform="rotate(45 175 130)"/>
+      <ellipse cx="120" cy="120" rx="1.5" ry=".8" fill="#d4c8a0" transform="rotate(10 120 120)"/>
+      <line x1="250" y1="60" x2="175" y2="150" stroke="#8b7355" stroke-width="3" stroke-linecap="round"/>
+      <line x1="262" y1="65" x2="190" y2="148" stroke="#a08560" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="#" class="logo-link">
+      <svg width="38" height="38"><use href="#logo"/></svg>
+      <div class="logo-text">
+        <span class="logo-name">LAVEN Foods</span>
+        <span class="logo-tag">Marmita &amp; Sobremesa Saudável</span>
+      </div>
+    </a>
+    <div class="nav-menu">
+      <a href="#beneficios">Benefícios</a>
+      <a href="#montagem">Montagem</a>
+      <a href="#receitas">Receitas</a>
+      <a href="#sobremesas">Sobremesas</a>
+      <a href="#dicas">Dicas</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"><svg viewBox="0 0 600 600"><circle cx="300" cy="300" r="280" fill="none" stroke="#2d7a4a" stroke-width="1"/><circle cx="300" cy="300" r="200" fill="none" stroke="#2d7a4a" stroke-width=".5"/><circle cx="300" cy="300" r="120" fill="none" stroke="#2d7a4a" stroke-width=".3"/></svg></div>
+  <div class="w">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill"><span class="pulse"></span> Guia Completo 2025</div>
+        <h1>Coma Bem<br>Todos os Dias,<br><em>Sem Complicação</em></h1>
+        <p class="hero-desc">Receitas detalhadas de marmitas saudáveis e sobremesas fit com passo a passo, lista de ingredientes e dicas de conservação para toda a semana.</p>
+        <div class="hero-nums">
+          <div class="hero-num"><strong>14</strong><span>Receitas completas</span></div>
+          <div class="hero-num"><strong>7</strong><span>Dias de cardápio</span></div>
+          <div class="hero-num"><strong>~30 min</strong><span>Tempo médio</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg width="280" height="240" viewBox="0 0 320 280"><use href="#bowl"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="beneficios">
+  <div class="w">
+    <div class="sec-head c">
+      <div class="sec-label">Por Que Marmitar</div>
+      <h2 class="sec-title">Vantagens de Preparar Suas Próprias Refeições</h2>
+      <p class="sec-desc">Mais do que comer bem, preparar marmitas transforma sua relação com a comida e com seu dinheiro.</p>
+    </div>
+    <div class="g3">
+      <div class="bcard">
+        <div class="bcard-icon"><svg width="24" height="24" fill="none"><path d="M12 2v20M2 12h20" stroke="var(--accent2)" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="12" r="6" stroke="var(--accent2)" stroke-width="1.5" fill="none"/></svg></div>
+        <h3>Controle Nutricional Total</h3>
+        <p>Escolha cada ingrediente. Ajuste porções exatas para emagrecimento, ganho de massa ou manutenção. Sem surpresas escondidas.</p>
+      </div>
+      <div class="bcard">
+        <div class="bcard-icon gl"><svg width="24" height="24" fill="none"><circle cx="12" cy="12" r="8" stroke="var(--gold)" stroke-width="2"/><path d="M12 8v4l3 2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Economia de Tempo Real</h3>
+        <p>2 a 3 horas no domingo rendem 5 dias de almoço pronto. Sem filas, sem espera, sem decisão de última hora na correria.</p>
+      </div>
+      <div class="bcard">
+        <div class="bcard-icon"><svg width="24" height="24" fill="none"><path d="M6 20l6-16 6 16" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 15h7" stroke="var(--accent2)" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Até 60% Mais Barato</h3>
+        <p>Compre no atacado, aproveite ofertas semanais e congele em porções. Seu bolso sente a diferença já no primeiro mês.</p>
+      </div>
+      <div class="bcard">
+        <div class="bcard-icon gl"><svg width="24" height="24" fill="none"><path d="M12 3C7 3 3 7.5 3 12s4 9 9 9 9-4.5 9-9" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/><path d="M12 3c3 2 5.5 6 5.5 9" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Menos Desperdício</h3>
+        <p>Planejando as refeições, compre só o necessário. Sobras viram novos pratos e nada estraga no fundo da geladeira.</p>
+      </div>
+      <div class="bcard">
+        <div class="bcard-icon"><svg width="24" height="24" fill="none"><path d="M12 21s-7-5-7-11a7 7 0 1114 0c0 6-7 11-7 11z" stroke="var(--accent2)" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="var(--accent2)" stroke-width="1.5" fill="none"/></svg></div>
+        <h3>Bem-Estar Mental</h3>
+        <p>Sem a ansiedade de decidir o que comer todo dia. A rotina alimentar organizada reduz estresse e melhora o humor.</p>
+      </div>
+      <div class="bcard">
+        <div class="bcard-icon gl"><svg width="24" height="24" fill="none"><rect x="4" y="7" width="16" height="12" rx="2.5" stroke="var(--gold)" stroke-width="2"/><path d="M4 12h16M9 7V4.5M15 7V4.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Disciplina Que Vira Hábito</h3>
+        <p>Com o cardápio pronto, resistir ao delivery fica fácil. Em 3 semanas, o preparo semanal vira automático.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="montagem">
+  <div class="w">
+    <div class="sec-head">
+      <div class="sec-label">Como Montar</div>
+      <h2 class="sec-title">A Regra do Prato Equilibrado</h2>
+      <p class="sec-desc">Siga esta proporção em cada marmita para garantir todos os macro e micronutrientes.</p>
+    </div>
+    <div class="plate-row">
+      <div class="plate-vis">
+        <svg width="300" height="300" viewBox="0 0 300 300" fill="none">
+          <ellipse cx="150" cy="160" rx="130" ry="130" fill="#faf8f4" stroke="#d4cfc5" stroke-width="2"/>
+          <ellipse cx="150" cy="160" rx="115" ry="115" fill="none" stroke="#e8e2d8" stroke-width="1" stroke-dasharray="6 4"/>
+          <path d="M150 45 A115 115 0 0 1 265 160 L150 160Z" fill="#5a9e6f" opacity=".75"/>
+          <path d="M150 45 A115 115 0 0 0 35 160 L150 160Z" fill="#3d9e60" opacity=".65"/>
+          <path d="M35 160 A115 115 0 0 0 150 275 L150 160Z" fill="#d4904a" opacity=".65"/>
+          <path d="M265 160 A115 115 0 0 1 150 275 L150 160Z" fill="#c9952b" opacity=".5"/>
+          <text x="100" y="110" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="#1a4d2e" text-anchor="middle">Vegetais</text>
+          <text x="100" y="128" font-family="Outfit,sans-serif" font-size="22" font-weight="700" fill="#1a4d2e" text-anchor="middle">50%</text>
+          <text x="200" y="110" font-family="Outfit,sans-serif" font-size="12" fill="#2d7a4a" text-anchor="middle" opacity=".7">variados</text>
+          <text x="95" y="210" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#6a3a10" text-anchor="middle">Proteína</text>
+          <text x="95" y="228" font-family="Outfit,sans-serif" font-size="20" font-weight="700" fill="#6a3a10" text-anchor="middle">25%</text>
+          <text x="205" y="210" font-family="Outfit,sans-serif" font-size="13" font-weight="700" fill="#6a4a10" text-anchor="middle">Carbo</text>
+          <text x="205" y="228" font-family="Outfit,sans-serif" font-size="20" font-weight="700" fill="#6a4a10" text-anchor="middle">25%</text>
+          <line x1="22" y1="100" x2="22" y2="230" stroke="#c0b8a8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M18 100 Q22 115 26 100" stroke="#c0b8a8" stroke-width="1.5" fill="none"/>
+          <line x1="278" y1="100" x2="278" y2="230" stroke="#c0b8a8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M275 100v20M278 100v20M281 100v20" stroke="#c0b8a8" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="plate-list">
+        <div class="pl-item"><div class="pl-dot" style="background:#3d9e60"></div><div><h4>50% — Vegetais e Legumes</h4><p>Brócolis, cenoura, abobrinha, beterraba, espinafre, couve-flor. Varie as cores a cada dia.</p></div></div>
+        <div class="pl-item"><div class="pl-dot" style="background:#d4904a"></div><div><h4>25% — Proteína Magra</h4><p>Frango, peixe, ovo, tofu, grão-de-bico, lentilha, patinho moído.</p></div></div>
+        <div class="pl-item"><div class="pl-dot" style="background:#c9952b"></div><div><h4>25% — Carboidrato Complexo</h4><p>Arroz integral, batata-doce, mandioca, quinoa, macarrão integral.</p></div></div>
+        <div class="pl-item"><div class="pl-dot" style="background:#1a4d2e"></div><div><h4>+ Temperos Naturais</h4><p>Alho, cebola, ervas frescas, limão, açafrão, pimenta-do-reino.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="receitas">
+  <div class="w">
+    <div class="sec-head c">
+      <div class="sec-label">Receitas de Marmita</div>
+      <h2 class="sec-title">5 Marmitas Com Passo a Passo Completo</h2>
+      <p class="sec-desc">Cada receita traz ingredientes, modo de preparo detalhado e informação nutricional.</p>
+    </div>
+    <div class="g2">
+      <div class="rcard">
+        <div class="rcard-body">
+          <div class="tags"><span class="t t-g">Proteína</span><span class="t t-y">30 min</span></div>
+          <h3>Frango Desfiado com Abóbora</h3>
+          <div class="rmeta"><span><b>420</b> kcal</span><span><b>35g</b> proteína</span><span>Rende 2</span></div>
+          <button class="rtoggle" onclick="tog(this)">Ver receita completa <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="rdetail"><div class="rcols"><div><h4>Ingredientes</h4><ul class="ingr"><li>300 g peito de frango</li><li>200 g abóbora cabotiá</li><li>1 xíc. arroz integral</li><li>1 xíc. brócolis</li><li>2 dentes de alho</li><li>1 folha de louro</li><li>1 tomate picado</li><li>Azeite, sal e pimenta</li></ul></div><div><h4>Modo de Preparo</h4><ol class="stps"><li>Cozinhe o arroz integral conforme a embalagem e reserve.</li><li>Cozinhe o frango em água com alho e louro por 25 min. Desfie.</li><li>Refogue o frango em azeite com tomate, sal e pimenta por 5 min.</li><li>Corte a abóbora em cubos, tempere com azeite e alecrim, asse a 200 °C por 20 min.</li><li>Cozinhe o brócolis no vapor por 5 min (al dente).</li><li>Monte: arroz, frango, abóbora e brócolis. Esfrie antes de tampar.</li></ol></div></div></div>
+      </div>
+      <div class="rcard">
+        <div class="rcard-body">
+          <div class="tags"><span class="t t-g">Ômega-3</span><span class="t t-y">15 min</span></div>
+          <h3>Bowl de Atum com Quinoa</h3>
+          <div class="rmeta"><span><b>380</b> kcal</span><span><b>28g</b> proteína</span><span>Rende 1</span></div>
+          <button class="rtoggle" onclick="tog(this)">Ver receita completa <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="rdetail"><div class="rcols"><div><h4>Ingredientes</h4><ul class="ingr"><li>1 lata de atum em água</li><li>½ xíc. quinoa cozida</li><li>½ pepino em cubos</li><li>6 tomates cereja</li><li>1 cenoura ralada</li><li>Suco de ½ limão</li><li>1 col. de azeite</li><li>Sal e pimenta</li></ul></div><div><h4>Modo de Preparo</h4><ol class="stps"><li>Cozinhe a quinoa (1:2 com água) por 15 min. Escorra e esfrie.</li><li>Escorra o atum e solte com um garfo.</li><li>Corte pepino em cubos e tomates ao meio.</li><li>Rale a cenoura no ralo grosso.</li><li>Misture tudo, tempere com azeite, limão, sal e pimenta.</li><li>Se for para o dia seguinte, leve o tempero separado.</li></ol></div></div></div>
+      </div>
+      <div class="rcard">
+        <div class="rcard-body">
+          <div class="tags"><span class="t t-g">Ferro</span><span class="t t-y">35 min</span></div>
+          <h3>Carne Moída com Batata-Doce</h3>
+          <div class="rmeta"><span><b>450</b> kcal</span><span><b>32g</b> proteína</span><span>Rende 2</span></div>
+          <button class="rtoggle" onclick="tog(this)">Ver receita completa <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="rdetail"><div class="rcols"><div><h4>Ingredientes</h4><ul class="ingr"><li>250 g carne moída (patinho)</li><li>1 batata-doce média</li><li>1 cebola picada</li><li>2 dentes de alho</li><li>1 pimentão picado</li><li>Folhas verdes (rúcula/alface)</li><li>1 cenoura ralada</li><li>Azeite, sal, pimenta, páprica</li></ul></div><div><h4>Modo de Preparo</h4><ol class="stps"><li>Corte a batata-doce em rodelas de 1 cm. Tempere com azeite e páprica.</li><li>Asse a 200 °C por 25 min, virando na metade.</li><li>Refogue cebola e alho até dourar.</li><li>Junte a carne e pimentão. Tempere. Cozinhe 10 min.</li><li>Monte: batata na base, carne por cima, salada ao lado.</li><li>Leve a salada em pote separado para não murchar.</li></ol></div></div></div>
+      </div>
+      <div class="rcard">
+        <div class="rcard-body">
+          <div class="tags"><span class="t t-g">Vegetariano</span><span class="t t-y">25 min</span></div>
+          <h3>Omelete de Forno com Legumes</h3>
+          <div class="rmeta"><span><b>320</b> kcal</span><span><b>24g</b> proteína</span><span>Rende 3</span></div>
+          <button class="rtoggle" onclick="tog(this)">Ver receita completa <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="rdetail"><div class="rcols"><div><h4>Ingredientes</h4><ul class="ingr"><li>6 ovos</li><li>1 xíc. espinafre picado</li><li>1 tomate picado</li><li>½ cebola picada</li><li>3 col. queijo cottage</li><li>Sal, pimenta e orégano</li><li>Azeite para untar</li></ul></div><div><h4>Modo de Preparo</h4><ol class="stps"><li>Pré-aqueça o forno a 180 °C. Unte uma forma retangular.</li><li>Bata os ovos e tempere com sal, pimenta e orégano.</li><li>Misture espinafre, tomate, cebola e cottage aos ovos.</li><li>Despeje na forma. Espalhe bem.</li><li>Asse 25 min ou até firmar e dourar por cima.</li><li>Corte em fatias. Acompanhe com salada e pão integral.</li></ol></div></div></div>
+      </div>
+      <div class="rcard">
+        <div class="rcard-body">
+          <div class="tags"><span class="t t-g">Vegano</span><span class="t t-y">30 min</span></div>
+          <h3>Grão-de-Bico ao Curry</h3>
+          <div class="rmeta"><span><b>400</b> kcal</span><span><b>18g</b> proteína</span><span>Rende 3</span></div>
+          <button class="rtoggle" onclick="tog(this)">Ver receita completa <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="rdetail"><div class="rcols"><div><h4>Ingredientes</h4><ul class="ingr"><li>2 xíc. grão-de-bico cozido</li><li>200 ml leite de coco</li><li>1 col. curry em pó</li><li>1 cebola picada</li><li>2 dentes de alho</li><li>1 xíc. arroz integral</li><li>1 maço de couve fatiada</li><li>Azeite, sal, gengibre ralado</li></ul></div><div><h4>Modo de Preparo</h4><ol class="stps"><li>Cozinhe o arroz integral e reserve.</li><li>Refogue cebola, alho e gengibre em azeite.</li><li>Adicione o curry e mexa por 1 min para liberar aroma.</li><li>Junte o grão-de-bico e leite de coco. Cozinhe 10 min em fogo baixo.</li><li>Refogue a couve com alho e azeite por 3 min.</li><li>Monte: arroz, curry de grão-de-bico e couve. Finalize com limão.</li></ol></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sobremesas">
+  <div class="w">
+    <div class="sec-head c">
+      <div class="sec-label">Sobremesas Saudáveis</div>
+      <h2 class="sec-title">9 Sobremesas Fit — Passo a Passo</h2>
+      <p class="sec-desc">Sem açúcar refinado, sem farinha branca. Ingredientes naturais, sabor de verdade.</p>
+    </div>
+    <div class="dtabs" role="tablist">
+      <button class="dtb on" data-p="p-rapidas" role="tab">Rápidas</button>
+      <button class="dtb" data-p="p-congeladas" role="tab">Congeladas</button>
+      <button class="dtb" data-p="p-assadas" role="tab">Assadas</button>
+    </div>
+    <div id="p-rapidas" class="dp on">
+      <div class="g3">
+        <div class="dcard"><div class="dcard-body"><h3>Mousse de Banana com Cacau</h3><p>2 ingredientes, 5 minutos, textura de sorvete.</p><details><summary>+ Ver passo a passo</summary><ol><li>Congele 2 bananas maduras cortadas em rodelas (mín. 4h).</li><li>Bata no processador com 1 col. de cacau 100%.</li><li>Processe até ficar cremoso, raspando as laterais.</li><li>Sirva imediatamente com nibs de cacau por cima.</li></ol></details></div></div>
+        <div class="dcard"><div class="dcard-body"><h3>Parfait de Iogurte com Frutas</h3><p>Camadas de iogurte, morango, manga e granola caseira.</p><details><summary>+ Ver passo a passo</summary><ol><li>Toste aveia com mel e castanhas em fogo baixo por 10 min.</li><li>Corte morangos em fatias e manga em cubos.</li><li>Monte camadas: iogurte natural, frutas, granola. Repita.</li><li>Finalize com morangos e hortelã por cima.</li></ol></details></div></div>
+        <div class="dcard"><div class="dcard-body"><h3>Pudim de Chia com Manga</h3><p>Rico em fibras e ômega-3. Prepare na véspera.</p><details><summary>+ Ver passo a passo</summary><ol><li>Misture 3 col. de chia em 200 ml de leite de coco.</li><li>Mexa e leve à geladeira por mínimo 4h (ideal: de um dia pro outro).</li><li>Corte manga madura em cubos pequenos.</li><li>Cubra a chia com manga e finalize com um fio de mel.</li></ol></details></div></div>
+      </div>
+    </div>
+    <div id="p-congeladas" class="dp">
+      <div class="g3">
+        <div class="dcard"><div class="dcard-body"><h3>Picolé de Morango com Iogurte</h3><p>Refrescante e saudável para o verão.</p><details><summary>+ Ver passo a passo</summary><ol><li>Bata 200 g de morangos com 150 g de iogurte grego e 1 col. de mel.</li><li>Despeje em formas de picolé. Coloque os palitos.</li><li>Congele por no mínimo 4 horas.</li><li>Passe água morna por fora da forma para desenformar.</li></ol></details></div></div>
+        <div class="dcard"><div class="dcard-body"><h3>Sorvete de Abacate com Limão</h3><p>Cremoso, rico em gorduras boas, zero açúcar refinado.</p><details><summary>+ Ver passo a passo</summary><ol><li>Bata 2 abacates com suco de 1 limão e 2 col. de mel.</li><li>Despeje em recipiente e congele.</li><li>A cada 1h, mexa com garfo para quebrar cristais (3 vezes).</li><li>Sirva com raspas de limão e hortelã.</li></ol></details></div></div>
+        <div class="dcard"><div class="dcard-body"><h3>Banana com Chocolate 70%</h3><p>Espetinho congelado coberto com castanhas.</p><details><summary>+ Ver passo a passo</summary><ol><li>Corte 3 bananas ao meio e espete cada metade em palito.</li><li>Derreta 100 g de chocolate 70% em banho-maria.</li><li>Mergulhe cada banana no chocolate e passe em castanhas trituradas.</li><li>Congele em assadeira com papel manteiga por 2 horas.</li></ol></details></div></div>
+      </div>
+    </div>
+    <div id="p-assadas" class="dp">
+      <div class="g3">
+        <div class="dcard"><div class="dcard-body"><h3>Brownie de Batata-Doce</h3><p>Sem farinha de trigo, sem açúcar. Fudgy e surpreendente.</p><details><summary>+ Ver passo a passo</summary><ol><li>Cozinhe 200 g de batata-doce até ficar macia. Amasse.</li><li>Bata com 3 ovos, 4 col. cacau, 2 col. mel e 1 col. óleo de coco.</li><li>Despeje em forma untada (20×20 cm).</li><li>Asse a 180 °C por 25 min. Centro levemente úmido.</li><li>Esfrie completamente antes de cortar.</li></ol></details></div></div>
+        <div class="dcard"><div class="dcard-body"><h3>Muffin de Banana e Aveia</h3><p>Sem farinha, sem açúcar. Lanche ou café da manhã.</p><details><summary>+ Ver passo a passo</summary><ol><li>Amasse 2 bananas maduras com garfo.</li><li>Misture 1 xíc. aveia, 1 ovo, canela e gotas de chocolate 70%.</li><li>Distribua em 6 forminhas untadas.</li><li>Asse a 180 °C por 20 min até dourar.</li><li>Duram 3 dias na geladeira ou 1 mês no congelador.</li></ol></details></div></div>
+        <div class="dcard"><div class="dcard-body"><h3>Maçã Assada com Canela e Nozes</h3><p>Clássica, reconfortante, perfeita para noites frias.</p><details><summary>+ Ver passo a passo</summary><ol><li>Corte 3 maçãs ao meio e retire o miolo com colher.</li><li>Misture aveia, nozes picadas, canela e um fio de mel.</li><li>Recheie cada metade.</li><li>Asse a 190 °C por 20 min.</li><li>Sirva morna. Opcional: 1 col. de iogurte por cima.</li></ol></details></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="planejamento">
+  <div class="w">
+    <div class="sec-head c">
+      <div class="sec-label">Planejamento Semanal</div>
+      <h2 class="sec-title">Cardápio de 7 Dias</h2>
+      <p class="sec-desc">Sugestão prática com variedade para a semana inteira. Arraste para ver todos os dias.</p>
+    </div>
+    <div class="planner">
+      <div class="dayc"><h4>Segunda</h4><p><span class="mn">Frango + Abóbora</span>Arroz integral, brócolis</p></div>
+      <div class="dayc"><h4>Terça</h4><p><span class="mn">Bowl de Atum</span>Quinoa, pepino, cenoura</p></div>
+      <div class="dayc"><h4>Quarta</h4><p><span class="mn">Carne + Batata-Doce</span>Salada de folhas</p></div>
+      <div class="dayc"><h4>Quinta</h4><p><span class="mn">Omelete de Forno</span>Pão integral, salada</p></div>
+      <div class="dayc"><h4>Sexta</h4><p><span class="mn">Grão-de-Bico Curry</span>Arroz integral, couve</p></div>
+      <div class="dayc"><h4>Sábado</h4><p><span class="mn">Dia Livre</span>Repita sua favorita</p></div>
+      <div class="dayc dayc-prep"><h4>Domingo</h4><p><span class="mn">Dia de Prep</span>Prepare as marmitas da semana</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dicas">
+  <div class="w">
+    <div class="sec-head c">
+      <div class="sec-label">Dicas Essenciais</div>
+      <h2 class="sec-title">Conservação & Segurança Alimentar</h2>
+      <p class="sec-desc">Siga estas orientações para manter suas marmitas frescas e seguras a semana toda.</p>
+    </div>
+    <div class="tips-g">
+      <div class="tip"><span class="tip-n">1</span><div><h3>Geladeira: até 3 dias</h3><p>Arroz, proteínas e legumes cozidos conservam bem. Monte a salada fresca no dia.</p></div></div>
+      <div class="tip"><span class="tip-n">2</span><div><h3>Congelador: até 3 meses</h3><p>Congele em porções individuais com data e conteúdo. Arroz, carne e sopas congelam bem.</p></div></div>
+      <div class="tip"><span class="tip-n">3</span><div><h3>Potes de vidro</h3><p>Não absorvem odor, vão ao micro-ondas e freezer. Mais higiênicos que plástico.</p></div></div>
+      <div class="tip"><span class="tip-n">4</span><div><h3>Descongelamento seguro</h3><p>Transfira para a geladeira na noite anterior. Nunca descongele em temperatura ambiente por mais de 2h.</p></div></div>
+      <div class="tip"><span class="tip-n">5</span><div><h3>Esfrie antes de tampar</h3><p>Comida quente tampada gera vapor e acelera bactérias. Espere esfriar completamente.</p></div></div>
+      <div class="tip"><span class="tip-n">6</span><div><h3>Molhos à parte</h3><p>Leve temperos líquidos em potinhos separados para a salada não murchar e o arroz não encharcar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="w">
+  <div class="cta-box">
+    <svg width="48" height="48" style="margin:0 auto 16px"><use href="#logo"/></svg>
+    <h2>Comece Neste Domingo</h2>
+    <p>Separe 2 horas, compre os ingredientes e prepare suas primeiras marmitas. Seu corpo e seu bolso vão agradecer desde a primeira semana.</p>
+    <a href="#receitas" class="cta-btn">Ver Todas as Receitas &uarr;</a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-in">
+    <div>
+      <div class="ft-brand">
+        <svg width="32" height="32"><use href="#logo"/></svg>
+        <span class="logo-name" style="font-size:1.1rem">LAVEN Foods</span>
+      </div>
+      <p class="ft-desc">Alimentação saudável com praticidade, sabor e sem complicação. Seu guia completo de marmita e sobremesa saudável.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Navegação</h4>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#montagem">Montagem do Prato</a>
+      <a href="#receitas">Receitas de Marmita</a>
+      <a href="#sobremesas">Sobremesas Fit</a>
+    </div>
+    <div class="ft-col">
+      <h4>Recursos</h4>
+      <a href="#planejamento">Cardápio Semanal</a>
+      <a href="#dicas">Dicas de Conservação</a>
+      <a href="#">Tabela Nutricional</a>
+      <a href="#">Lista de Compras</a>
+    </div>
+  </div>
+  <div class="ft-bottom">LAVEN Foods &copy; 2025 &middot; Todos os direitos reservados</div>
+</footer>
+
+<script>
+function tog(b){
+  const d=b.closest('.rcard').querySelector('.rdetail');
+  const o=d.classList.toggle('show');
+  b.classList.toggle('open',o);
+  b.firstChild.textContent=o?'Fechar receita ':'Ver receita completa ';
+}
+document.querySelectorAll('.dtb').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.dtb').forEach(b=>b.classList.remove('on'));
+    document.querySelectorAll('.dp').forEach(p=>p.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById(t.dataset.p).classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
